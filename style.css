@@ -1,0 +1,294 @@
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+:root{
+    /* Colors */
+
+    /* Primary */
+    --blue500: #3a7bfdff;
+    --line-g-start: #57ddffff;
+    --line-g-end: #c058f3ff; 
+
+    /* Light theme */
+    --gray50: #fafafaff;
+    --gray300: #d2d3dbff;
+    --navy850: #484b6aff;
+
+    /* Both */
+    --purple300: #cacde8ff;
+    --gray600: #9394a5ff;
+
+    /* Dark theme */
+    --navy950: #161722ff;
+    --navy900: #25273cff;
+    --purple100: #e4e5f1ff;
+    --purple600: #5c5f7fff;
+    --purple700: #4d5066ff;
+    --purple800: #393a4cff;
+
+    /* Weights */
+    --font-w-400: 400;
+    --font-w-700: 700;
+}
+
+*{
+    font-family: "Josefin Sans", sans-serif;
+    box-sizing: border-box;
+}
+
+/* Reusable classes */
+
+/* Flex */
+
+.d-none {
+    display: none;
+}
+.d-flex {
+    display: flex;
+}
+.flex-column {
+    flex-direction: column;
+}
+.just-c-center {
+    justify-content: center;
+}
+.just-c-sb {
+    justify-content: space-between;
+}
+.align-i-center {
+    align-items: center;
+}
+
+/* Gap classes */
+
+.gap-1r {
+    gap: 1rem;
+}
+.gap-2r {
+    gap: 2rem;
+}
+
+/* Color classes */
+
+.color-gray50 {
+    color: var(--gray50);
+}
+.color-gray600 {
+    color: var(--gray600);
+}
+
+/* Padding and Margin classes */
+
+.mar-0 {
+    margin: 0;
+}
+
+/* Typography */
+
+.big-text {
+    font-size: clamp(1.5rem, 6vw, 2.7rem);
+}
+
+.lett-sp-15 {
+    letter-spacing: 15px;
+}
+
+.font-w-700 {
+    font-weight: var(--font-w-700);
+}
+.font-w-400 {
+    font-weight: var(--font-w-400);
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Other */
+
+.cursor-pointer {
+    cursor: pointer;
+}
+.tr-a-03-ea {
+    transition: all 0.3s ease;
+}
+
+/* ---------- ---------- */
+
+.dark-theme {
+    background-color: var(--navy950);
+    background-image: url('images/bg-desktop-dark.jpg');
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+body {
+    background-image: url('images/bg-desktop-light.jpg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    padding-top: 8vh;
+}
+.theme-toggle-btn {
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+}
+header {
+    width: clamp(50%, 35rem, 80%);
+}
+main {
+    width: clamp(50%, 35rem, 80%);
+}
+.todo-input-container {
+    width: 100%;
+    background-color: var(--gray50);
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+}
+.dark-theme .todo-input-container {
+    background-color: var(--navy900);
+}
+.todo-input {
+    background-color: var(--gray50);
+    outline: none;
+    border: none;
+    caret-color: var(--blue500);
+    padding: 1rem 1.5rem;
+    font-size: 20px;
+    color: var(--navy850);
+    width: 100%;
+}
+.dark-theme .todo-input {
+    background-color: var(--navy900);
+    color: var(--purple300);
+}
+.add-new-task-btn {
+    position: relative;
+    border: 1px solid var(--gray600);
+    background: transparent;
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    cursor: pointer;
+    font-size: 2rem;
+    color: var(--navy850);
+}
+.dark-theme .add-new-task-btn {
+    color: var(--gray300);
+}
+.check-label {
+    position: relative;
+    width: 2rem;
+    height: 2rem;
+    cursor: pointer;
+    border: 1px solid var(--purple600);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+.checkbox {
+    display: none;
+}
+.checkbox:checked + .check-label {
+    background: linear-gradient(180deg, var(--line-g-start), var(--line-g-end));
+    border: none;
+}
+.check-label img {
+    display: none;
+}
+.add-new-task-btn::before,
+.check-label::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    padding: 2.5px;
+    background: linear-gradient(180deg, var(--line-g-start), var(--line-g-end));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: 0.3s ease;
+}
+.check-label:hover::before,
+.add-new-task-btn:hover::before {
+    opacity: 1;
+}
+.check-label:hover,
+.add-new-task-btn:hover {
+    border: none;
+}
+.checkbox:checked + .check-label img {
+    display: block;
+}
+.todo-task-container {
+    width: 100%;
+    background-color: var(--gray50);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0px 25px 50px -15px rgba(0, 0, 0, 0.3);
+}
+.dark-theme .todo-task-container {
+    background-color: var(--navy900);
+}
+.todo-task {
+    border-bottom: 1px solid var(--gray300);
+    padding: 0.5rem 1rem;
+}
+.dark-theme .todo-task {
+    border-bottom: 1px solid var(--purple700);
+}
+.todo-task h3 {
+    flex-grow: 1;
+    padding: 0 1.5rem;
+    color: var(--purple800);
+}
+.dark-theme .todo-task h3 {
+    color: var(--gray600);
+}
+.delete-task-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+.task-checkbox:checked ~ h3 {
+    text-decoration: line-through;
+    color: var(--gray600);
+}
+.dark-theme .task-checkbox:checked ~ h3 {
+    color: var(--purple700);
+}
+.bottom-bar {
+    padding: 1rem 1.5rem;
+    background-color: var(--gray50);
+    box-shadow: 0px 25px 50px -15px rgba(0, 0, 0, 0.3);
+}
+.dark-theme .bottom-bar {
+    background-color: var(--navy900);
+}
+.active {
+    color: var(--blue500);
+}
+
+.bottom-bar-mobile {
+    padding: 1rem 1.5rem;
+    background-color: var(--gray50);
+    box-shadow: 0px 25px 50px -15px rgba(0, 0, 0, 0.3);
+    display: none;
+}
+.dark-theme .bottom-bar-mobile {
+    background-color: var(--navy900);
+}
+
+@media (max-width: 768px) {
+    .dark-theme {
+        background-image: url('images/bg-mobile-dark.jpg');
+    }
+    body {
+        background-image: url('images/bg-mobile-light.jpg');
+    }
+    .bottom-bar {
+        display: none;  
+    }
+    .bottom-bar-mobile {
+        display: flex;
+    }
+}
